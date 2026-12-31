@@ -142,22 +142,26 @@ templ FormDescription(args FormDescriptionArgs) {
 }
 
 // FormMessage component - error message for form field
+// FormMessage always renders its <p>, even when empty, so an SSE morph
+// targeting its ID can show or clear the message later. An empty message with
+// no ID is hidden.
 templ FormMessage(args FormMessageArgs) {
-	if args.Message != "" {
-		{{ classes := formMessageVariants(args.Class) }}
-		<p
-			data-slot="form-message"
-			if args.ID != "" {
-				id={ args.ID }
-			}
-			class={ classes }
-			{ args.Attributes... }
-		>
-			if args.Message != "" {
-				{ args.Message }
-			} else {
-				{ children... }
-			}
-		</p>
-	}
+	{{ classes := formMessageVariants(args.Class) }}
+	<p
+		data-slot="form-message"
+		if args.ID != "" {
+			id={ args.ID }
+		}
+		if args.Message == "" && args.ID == "" {
+			hidden
+		}
+		class={ classes }
+		{ args.Attributes... }
+	>
+		if args.Message != "" {
+			{ args.Message }
+		} else {
+			{ children... }
+		}
+	</p>
 }

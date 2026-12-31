@@ -2,6 +2,9 @@ package card
 
 import "github.com/a-h/templ"
 
+// Props is the name copied components use for their arguments.
+type Props = CardArgs
+
 // CardArgs defines the properties for the main Card component
 type CardArgs struct {
 	// Class allows additional CSS classes to be added

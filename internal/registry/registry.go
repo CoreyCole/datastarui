@@ -35,6 +35,9 @@ const UtilsTwMerge = "utils/tailwind_merge.go"
 // dependencies to consumer apps.
 func Default() Registry {
 	components := map[string]ComponentManifest{
+		"badge":          component("badge", []string{"args.go", "badge.templ", "variants.go"}, "utils"),
+		"empty":          component("empty", []string{"args.go", "empty.templ"}, "utils"),
+		"list":           component("list", []string{"args.go", "list.templ"}),
 		"avatar":         component("avatar", []string{"args.go", "avatar.templ"}, "utils"),
 		"breadcrumb":     component("breadcrumb", []string{"args.go", "breadcrumb.templ", "fromitems.templ", "variants.go"}, "utils"),
 		"button":         component("button", []string{"args.go", "button.templ", "variants.go"}, "utils"),

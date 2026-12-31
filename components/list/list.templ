@@ -1,0 +1,21 @@
+package list
+
+// List renders a <ul>, or an <ol> when Props.Ordered is set.
+templ List(props Props) {
+	if props.Ordered {
+		<ol data-slot="list" class={ props.Class } { props.Attributes... }>
+			{ children... }
+		</ol>
+	} else {
+		<ul data-slot="list" class={ props.Class } { props.Attributes... }>
+			{ children... }
+		</ul>
+	}
+}
+
+// Item renders one <li>.
+templ Item(props ItemProps) {
+	<li data-slot="list-item" class={ props.Class } { props.Attributes... }>
+		{ children... }
+	</li>
+}
