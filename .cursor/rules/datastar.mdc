@@ -74,10 +74,10 @@ Between attribute plugins and action plugins, Datastar provides everything you n
 
 ```go
 // Binding directly to web component value
-<input data-bind-foo />
+<input data-bind:foo />
 <my-component
-    data-attr-src="$foo"
-    data-bind-result
+    data-attr:src="$foo"
+    data-bind:result
 ></my-component>
 <span data-text="$result"></span>
 ```
@@ -124,7 +124,7 @@ When building DatastarUI components:
 templ RefExample(props RefExampleProps) {
     {{
         refName := props.ID + "_ref"
-        refAttrName := "data-ref-" + refName
+        refAttrName := "data-ref:" + refName
         exampleAttrs := templ.Attributes{
             refAttrName: "", // data-ref just needs to exist, value doesn't matter
         }   
@@ -227,8 +227,8 @@ templ Checkbox(props CheckboxProps) {
     <div data-signals={ signals }>
         <button
             id={ props.ID }
-            data-on-click={ toggleExpr }
-            data-attr-aria-checked={ signalRef + " ? 'true' : 'false'" }
+            data-on:click={ toggleExpr }
+            data-attr:aria-checked={ signalRef + " ? 'true' : 'false'" }
             data-show={ signalRef }
         >
             <!-- component content -->
@@ -258,7 +258,7 @@ templ CheckboxExampleUsage() {
 
 ```go
 // ✅ Correct - both are valid signals
-data-signals-user.name="'John'" data-signals-count="0"
+data-signals:user.name="'John'" data-signals:count="0"
 data-text="$user.name"  // Valid
 data-text="$count"      // Valid
 
@@ -273,7 +273,7 @@ templ Dropdown(props DropdownProps) {
         signals := "{\"" + props.ID + "\": {\"open\": false, \"selected\": null, \"loading\": false}}"
     }}
     <div data-signals={ signals }>
-        <button data-on-click="$" + props.ID + ".open = !$" + props.ID + ".open">
+        <button data-on:click="$" + props.ID + ".open = !$" + props.ID + ".open">
             Toggle Dropdown
         </button>
         <div data-show="$" + props.ID + ".open">
@@ -318,9 +318,9 @@ Note: If you use the data-indicator attribute, you MUST also make sure to have a
 </style>
 <button
   id="greetingBtn"
-  data-indicator-fetching
-  data-on-click="@get('/examples/fetch_indicator/greet')"
-  data-attr-disabled="$fetching"
+  data-indicator:fetching
+  data-on:click="@get('/examples/fetch_indicator/greet')"
+  data-attr:disabled="$fetching"
 >
   Click me for a greeting
 </button>
@@ -335,16 +335,16 @@ Setting the contentType option to form tells the @get() action to look for the c
 ```html
 <form>
   <input name="foo" required placeholder="Type foo contents" />
-  <button data-on-click="@get('/endpoint', {contentType: 'form'})">
+  <button data-on:click="@get('/endpoint', {contentType: 'form'})">
     Submit GET request
   </button>
-  <button data-on-click="@post('/endpoint', {contentType: 'form'})">
+  <button data-on:click="@post('/endpoint', {contentType: 'form'})">
     Submit POST request
   </button>
 </form>
 
 <button
-  data-on-click="@get('/endpoint', {contentType: 'form', selector: '#myform'})"
+  data-on:click="@get('/endpoint', {contentType: 'form', selector: '#myform'})"
 >
   Submit GET request from outside the form
 </button>
@@ -390,35 +390,35 @@ data-text="$user.name"               // Nested signal access
 data-text="$items.length"            // JavaScript properties work
 
 // Signal assignment
-data-on-click="$count++"             // Increment signal
-data-on-click="$user.name = 'John'"  // Set signal value
+data-on:click="$count++"             // Increment signal
+data-on:click="$user.name = 'John'"  // Set signal value
 ```
 
 **Actions**: Actions use the `@` prefix for
 
 ```go
-data-on-click="@post('/api/endpoint')"           // POST request
-data-on-click="$count++; @post('/api/count')"   // Multiple statements
+data-on:click="@post('/api/endpoint')"           // POST request
+data-on:click="$count++; @post('/api/count')"   // Multiple statements
 ```
 
 **JavaScript Operators**: Standard JavaScript operators are available:
 
 ```go
 // Logical operators
-data-on-click="$isReady && @post('/launch')"
+data-on:click="$isReady && @post('/launch')"
 data-show="$user && $user.isActive"
 
 // Ternary operator - works with most attributes
-data-attr-class="$theme === 'dark' ? 'bg-black text-white' : 'bg-white text-black'"
+data-attr:class="$theme === 'dark' ? 'bg-black text-white' : 'bg-white text-black'"
 data-text="$count > 0 ? $count + ' items' : 'No items'"
-data-attr-disabled="$loading ? 'true' : 'false'"
+data-attr:disabled="$loading ? 'true' : 'false'"
 data-show="$user ? true : false"  // Though just $user is simpler
 
 // Nested ternary (use sparingly)
 data-text="$status === 'loading' ? 'Loading...' : $status === 'error' ? 'Error occurred' : 'Success'"
 
 // Ternary with complex expressions
-data-attr-href="$user.isAdmin ? '/admin/dashboard' : '/user/profile'"
+data-attr:href="$user.isAdmin ? '/admin/dashboard' : '/user/profile'"
 data-text="$items.length === 0 ? 'No items found' : $items.length === 1 ? '1 item' : $items.length + ' items'"
 
 // Comparison operators
@@ -426,16 +426,16 @@ data-show="$status === 'success'"
 data-show="$count >= 10"
 ```
 
-**Important Note**: The ternary operator works with most Datastar attributes (`data-text`, `data-show`, `data-attr-*`, etc.) but **NOT** with `data-class`, which requires object syntax.
+**Important Note**: The ternary operator works with most Datastar attributes (`data-text`, `data-show`, `data-attr:*`, etc.) but **NOT** with `data-class`, which requires object syntax.
 
 **Multiple Statements**: Use semicolons to separate statements:
 
 ```go
 // Single line
-data-on-click="$count++; $message = 'Updated'; @post('/api/update')"
+data-on:click="$count++; $message = 'Updated'; @post('/api/update')"
 
 // Multi-line (semicolons required)
-data-on-submit="
+data-on:submit="
     $errors = {};
     @post('/api/form')
 "
@@ -444,9 +444,9 @@ data-on-submit="
 **Event Context**: Access browser events with `evt`:
 
 ```go
-data-on-input="$value = evt.target.value"
-data-on-keydown="evt.key === 'Enter' && @post('/search')"
-data-on-click="evt.preventDefault(); $modal = true"
+data-on:input="$value = evt.target.value"
+data-on:keydown="evt.key === 'Enter' && @post('/search')"
+data-on:click="evt.preventDefault(); $modal = true"
 ```
 
 ## Development Workflow

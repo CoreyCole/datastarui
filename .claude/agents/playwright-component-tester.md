@@ -47,7 +47,7 @@ Your primary responsibilities:
    - **Form Components**: Test input validation, signal updates, error states
 
 7. **Use Specific Selectors**: Always use highly specific selectors to avoid timeouts:
-   - DatePicker: `[data-datepicker-id="PICKER_ID"] button[data-on-click*="open"]`
+   - DatePicker: `[data-datepicker-id="PICKER_ID"] button[data-on\:click*="open"]`
    - Select: `[data-select-id="ID"] [data-slot="select-trigger"]`
    - Calendar: `[data-slot="calendar"] button[data-calendar-day]`
 
