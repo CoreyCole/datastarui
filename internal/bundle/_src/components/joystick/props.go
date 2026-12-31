@@ -14,7 +14,7 @@ const DefaultName = "_joystick"
 // DefaultCDNURL is the jsDelivr ESM URL for the joystick controller script.
 // Consumer apps can pass a pinned commit or tag URL to Script(src) once tagged,
 // or self-host the copied ui/dsui/joystick/joystick.js file.
-const DefaultCDNURL = "https://cdn.jsdelivr.net/gh/CoreyCole/datastarui@main/components/joystick/joystick.js"
+const DefaultCDNURL = "https://cdn.jsdelivr.net/gh/CoreyCole/datastarui@d672e7e77a9e10584f094757951be4941572b79a/components/joystick/joystick.js"
 
 // AxisLock constrains pointer and keyboard input to one or both axes.
 type AxisLock string
