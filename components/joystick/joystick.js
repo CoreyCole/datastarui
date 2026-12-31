@@ -73,10 +73,11 @@ if (!globalThis.__dsuiJoystickInit) {
     let dx = axis === "y" ? 0 : clientX - (rect.left + rect.width / 2);
     let dy = axis === "x" ? 0 : clientY - (rect.top + rect.height / 2);
     const dist = Math.hypot(dx, dy);
+    const ux = dist > 0 ? dx / dist : 0;
+    const uyRaw = dist > 0 ? dy / dist : 0;
     if (dist > radius) {
-      const k = radius / dist;
-      dx *= k;
-      dy *= k;
+      dx = ux * radius;
+      dy = uyRaw * radius;
     }
     const rawMag = clamp(dist / radius, 0, 1);
     const parsedDz = Number(el.dataset.dsuiDeadzone);
@@ -89,8 +90,7 @@ if (!globalThis.__dsuiJoystickInit) {
     let angle = 0;
     if (rawMag > dz) {
       magnitude = (rawMag - dz) / (1 - dz);
-      const ux = dx / (dist || 1);
-      const uy = (invertY ? dy : -dy) / (dist || 1);
+      const uy = invertY ? uyRaw : -uyRaw;
       x = clamp(ux * magnitude, -1, 1);
       y = clamp(uy * magnitude, -1, 1);
       angle = Math.atan2(y, x);
