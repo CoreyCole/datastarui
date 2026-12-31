@@ -3,6 +3,8 @@ package utils
 import (
 	"encoding/json"
 	"fmt"
+	"maps"
+	"slices"
 	"strings"
 )
 
@@ -177,7 +179,8 @@ func (sm *SignalManager) DataClass(classConditions map[string]string) string {
 	}
 
 	var parts []string
-	for className, condition := range classConditions {
+	for _, className := range slices.Sorted(maps.Keys(classConditions)) {
+		condition := classConditions[className]
 		// Escape single quotes in class names
 		escapedClass := strings.ReplaceAll(className, "'", "\\'")
 		parts = append(parts, fmt.Sprintf("'%s': %s", escapedClass, condition))
