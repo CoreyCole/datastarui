@@ -1,0 +1,49 @@
+package joystick
+
+import "strconv"
+
+// Joystick renders a mobile-friendly virtual thumbstick.
+//
+// By default it is event-first: joystick.js updates CSS custom properties and
+// dispatches bubbling dsui:joystick:start, dsui:joystick:move, and
+// dsui:joystick:end CustomEvents with detail {name, x, y, magnitude, angle,
+// active, pointerId}. Set Props.SyncSignals = true to also mirror those values
+// into Datastar signals under Props.Name.
+templ Joystick(p Props) {
+	{{ cfg := normalizeProps(p) }}
+	<div
+		class={ "dsui-joy", templ.KV(cfg.Class, cfg.Class != "") }
+		role="application"
+		tabindex="0"
+		aria-label={ cfg.Label }
+		aria-roledescription="virtual joystick"
+		data-dsui="joystick"
+		data-dsui-ns={ cfg.Name }
+		data-dsui-axis={ string(cfg.Axis) }
+		data-dsui-deadzone={ formatFloat(cfg.DeadZone) }
+		data-dsui-throttle={ strconv.Itoa(cfg.ThrottleMs) }
+		data-dsui-invert-y={ formatBool(cfg.InvertY) }
+		data-dsui-return={ formatBool(cfg.ReturnToCenter) }
+		data-dsui-keyboard={ formatBool(cfg.Keyboard) }
+		data-active="false"
+		{ rootAttrs(cfg)... }
+	>
+		<div class="dsui-joy-base" aria-hidden="true">
+			<div class="dsui-joy-ring"></div>
+			<div class="dsui-joy-knob"></div>
+		</div>
+	</div>
+}
+
+// Script renders the module script tag for the joystick controller.
+// Pass a custom URL to self-host or pin a specific commit; omit it to load
+// from DefaultCDNURL.
+templ Script(src ...string) {
+	{{
+		url := DefaultCDNURL
+		if len(src) > 0 && src[0] != "" {
+			url = src[0]
+		}
+	}}
+	<script type="module" src={ url }></script>
+}

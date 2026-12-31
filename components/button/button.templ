@@ -9,7 +9,7 @@ templ Button(args ButtonArgs) {
 		}
 
 		// Generate the CSS classes using our variant system
-		classes := buttonVariants(args.Variant, args.Size, args.Class)
+		classes := buttonVariants(string(args.Variant), string(args.Size), args.Class)
 	}}
 	if args.AsChild {
 		<!-- AsChild is wrapper compatibility only; it does not transfer child attributes. -->
@@ -36,7 +36,7 @@ templ Button(args ButtonArgs) {
 }
 
 templ LinkButton(args LinkButtonArgs) {
-	{{ classes := buttonVariants(args.Variant, args.Size, args.Class) }}
+	{{ classes := buttonVariants(string(args.Variant), string(args.Size), args.Class) }}
 	<a
 		href={ templ.SafeURL(args.Href) }
 		class={ classes }

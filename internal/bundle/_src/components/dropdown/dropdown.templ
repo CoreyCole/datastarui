@@ -1,0 +1,289 @@
+package dropdown
+
+import (
+	"crypto/rand"
+	"fmt"
+
+	"github.com/coreycole/datastarui/utils"
+)
+
+// DropdownSignals defines the signal structure for dropdown components
+type DropdownSignals struct {
+	Open bool `json:"open"`
+}
+
+// DropdownMenu renders the main dropdown wrapper with Datastar state management
+templ DropdownMenu(args DropdownMenuArgs) {
+	{{
+		// Generate unique ID if not provided
+		dropdownID := args.ID
+		if dropdownID == "" {
+			// Generate a random ID
+			b := make([]byte, 4)
+			rand.Read(b)
+			dropdownID = fmt.Sprintf("dropdown_%x", b)
+		}
+
+		openState := false
+		if args.DefaultOpen || args.Open {
+			openState = true
+		}
+
+		// Create signals using the new structured system
+		signals := utils.Signals(dropdownID, DropdownSignals{
+			Open: openState,
+		})
+
+		// Click outside handler using expression builder
+		dropdownHandler := newDropdownHandler(signals)
+		clickOutsideHandler := dropdownHandler.buildClickOutsideHandler()
+	}}
+	<div
+		data-slot="dropdown-menu"
+		data-signals={ signals.DataSignals }
+		data-on:click__outside={ clickOutsideHandler }
+		class={ dropdownMenuVariants(args.Class) }
+		{ args.Attributes... }
+	>
+		{ children... }
+	</div>
+}
+
+// DropdownMenuTrigger renders the trigger button that opens/closes the dropdown
+templ DropdownMenuTrigger(args DropdownMenuTriggerArgs) {
+	{{ toggleExpr := dropdownMenuTriggerClickExpr(args.ID) }}
+	if args.AsChild {
+		<span
+			data-slot="dropdown-menu-trigger"
+			class={ dropdownMenuTriggerVariants(args.Class) }
+			data-on:click={ toggleExpr }
+			if args.Disabled {
+				aria-disabled="true"
+			}
+			{ args.Attributes... }
+		>
+			{ children... }
+		</span>
+	} else {
+		<button
+			data-slot="dropdown-menu-trigger"
+			type="button"
+			class={ dropdownMenuTriggerVariants(args.Class) }
+			data-on:click={ toggleExpr }
+			disabled?={ args.Disabled }
+			{ args.Attributes... }
+		>
+			{ children... }
+		</button>
+	}
+}
+
+// DropdownMenuContent renders the dropdown content panel
+templ DropdownMenuContent(args DropdownMenuContentArgs) {
+	{{
+		// Create signals manager for this dropdown
+		signals := utils.Signals(args.ID, DropdownSignals{})
+		showExpr := signals.Signal("open")
+
+		// ESC key handler for closing dropdown using expression builder
+		dropdownHandler := newDropdownHandler(signals)
+		escapeHandler := dropdownHandler.buildEscapeHandler()
+	}}
+	<div
+		id={ dropdownMenuContentID(args.ID) }
+		data-slot="dropdown-menu-content"
+		data-side={ args.Side }
+		data-align={ args.Align }
+		class={ utils.TwMerge(dropdownMenuContentVariants(args.Class), "fixed") }
+		data-show={ showExpr }
+		data-on:keydown__window={ escapeHandler }
+		role="menu"
+		style={ dropdownMenuContentPositionStyle(args.Side, args.Align, args.SideOffset) }
+		{ args.Attributes... }
+	>
+		{ children... }
+	</div>
+}
+
+// DropdownMenuItem renders a clickable menu item
+templ DropdownMenuItem(args DropdownMenuItemArgs) {
+	{{ clickExpr := dropdownMenuItemClickExpr(args.ID, args.OnClick) }}
+	if args.AsChild {
+		<div
+			data-slot="dropdown-menu-item"
+			class={ dropdownMenuItemVariants(args.Variant, args.Class, args.Inset, args.Disabled) }
+			role="menuitem"
+			if args.Disabled {
+				aria-disabled="true"
+			}
+			{ templ.Attributes(map[string]any{
+				"data-inset": args.Inset,
+				"data-variant": args.Variant,
+				"data-disabled": args.Disabled,
+			})... }
+			{ args.Attributes... }
+		>
+			{ children... }
+		</div>
+	} else {
+		<div
+			data-slot="dropdown-menu-item"
+			class={ dropdownMenuItemVariants(args.Variant, args.Class, args.Inset, args.Disabled) }
+			role="menuitem"
+			tabindex="0"
+			data-on:click={ clickExpr }
+			if args.Disabled {
+				aria-disabled="true"
+			}
+			{ templ.Attributes(map[string]any{
+				"data-inset": args.Inset,
+				"data-variant": args.Variant,
+				"data-disabled": args.Disabled,
+			})... }
+			{ args.Attributes... }
+		>
+			{ children... }
+		</div>
+	}
+}
+
+// DropdownMenuLinkItem renders an anchor menu item.
+templ DropdownMenuLinkItem(args DropdownMenuLinkItemArgs) {
+	{{ clickExpr := dropdownMenuItemClickExpr(args.ID, args.OnClick) }}
+	<a
+		data-slot="dropdown-menu-item"
+		href={ templ.SafeURL(args.Href) }
+		class={ dropdownMenuItemVariants(args.Variant, args.Class, args.Inset, args.Disabled) }
+		role="menuitem"
+		if args.Target != "" {
+			target={ args.Target }
+		}
+		if args.Rel != "" {
+			rel={ args.Rel }
+		}
+		if !args.Disabled {
+			data-on:click={ clickExpr }
+		}
+		if args.Disabled {
+			aria-disabled="true"
+			tabindex="-1"
+		}
+		{ templ.Attributes(map[string]any{
+			"data-inset": args.Inset,
+			"data-variant": args.Variant,
+			"data-disabled": args.Disabled,
+		})... }
+		{ args.Attributes... }
+	>
+		{ children... }
+	</a>
+}
+
+// DropdownMenuFormItem renders a form with a submit button as a menu item.
+templ DropdownMenuFormItem(args DropdownMenuFormItemArgs) {
+	{{
+		method := args.Method
+		if method == "" {
+			method = "post"
+		}
+	}}
+	<form
+		data-slot="dropdown-menu-form-item"
+		action={ templ.SafeURL(args.Action) }
+		method={ method }
+		class={ args.Class }
+		{ args.Attributes... }
+	>
+		<button
+			type="submit"
+			class={ dropdownMenuItemVariants(args.Variant, "w-full", args.Inset, args.Disabled) }
+			disabled?={ args.Disabled }
+			role="menuitem"
+			{ templ.Attributes(map[string]any{
+				"data-inset": args.Inset,
+				"data-variant": args.Variant,
+				"data-disabled": args.Disabled,
+			})... }
+			{ args.ButtonAttributes... }
+		>
+			{ children... }
+		</button>
+	</form>
+}
+
+// DropdownMenuCustomItem renders a flow-content container as a menu item.
+templ DropdownMenuCustomItem(args DropdownMenuCustomItemArgs) {
+	{{
+		clickExpr := ""
+		if args.CloseOnClick {
+			clickExpr = dropdownMenuItemClickExpr(args.ID, "")
+		}
+	}}
+	<div
+		data-slot="dropdown-menu-item"
+		class={ dropdownMenuItemVariants(args.Variant, args.Class, args.Inset, args.Disabled) }
+		role="menuitem"
+		if !args.Disabled && clickExpr != "" {
+			data-on:click={ clickExpr }
+		}
+		if args.Disabled {
+			aria-disabled="true"
+		}
+		{ templ.Attributes(map[string]any{
+			"data-inset": args.Inset,
+			"data-variant": args.Variant,
+			"data-disabled": args.Disabled,
+		})... }
+		{ args.Attributes... }
+	>
+		{ children... }
+	</div>
+}
+
+// DropdownMenuLabel renders a non-interactive label
+templ DropdownMenuLabel(args DropdownMenuLabelArgs) {
+	<div
+		data-slot="dropdown-menu-label"
+		class={ dropdownMenuLabelVariants(args.Class, args.Inset) }
+		role="presentation"
+		{ templ.Attributes(map[string]any{
+			"data-inset": args.Inset,
+		})... }
+		{ args.Attributes... }
+	>
+		{ children... }
+	</div>
+}
+
+// DropdownMenuSeparator renders a visual separator
+templ DropdownMenuSeparator(args DropdownMenuSeparatorArgs) {
+	<div
+		data-slot="dropdown-menu-separator"
+		class={ dropdownMenuSeparatorVariants(args.Class) }
+		role="separator"
+		{ args.Attributes... }
+	></div>
+}
+
+// DropdownMenuShortcut renders keyboard shortcut text
+templ DropdownMenuShortcut(args DropdownMenuShortcutArgs) {
+	<span
+		data-slot="dropdown-menu-shortcut"
+		class={ dropdownMenuShortcutVariants(args.Class) }
+		{ args.Attributes... }
+	>
+		{ children... }
+	</span>
+}
+
+// DropdownMenuGroup renders a logical grouping of menu items
+templ DropdownMenuGroup(args DropdownMenuGroupArgs) {
+	<div
+		data-slot="dropdown-menu-group"
+		class={ dropdownMenuGroupVariants(args.Class) }
+		role="group"
+		{ args.Attributes... }
+	>
+		{ children... }
+	</div>
+}

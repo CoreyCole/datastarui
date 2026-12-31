@@ -1,0 +1,23 @@
+package empty
+
+import "github.com/coreycole/datastarui/utils"
+
+// Empty renders a centered empty state. Children, such as an action button,
+// render below the description.
+templ Empty(props Props) {
+	<div
+		data-slot="empty"
+		class={ utils.TwMerge("flex min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-lg border border-dashed p-6 text-center text-balance md:p-12", props.Class) }
+		{ props.Attributes... }
+	>
+		<div class="flex max-w-sm flex-col items-center gap-2">
+			if props.Title != "" {
+				<div data-slot="empty-title" class="text-lg font-medium tracking-tight">{ props.Title }</div>
+			}
+			if props.Description != "" {
+				<p data-slot="empty-description" class="text-muted-foreground text-sm/relaxed">{ props.Description }</p>
+			}
+		</div>
+		{ children... }
+	</div>
+}

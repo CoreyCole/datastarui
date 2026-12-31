@@ -1,0 +1,194 @@
+package joystickpage
+
+import (
+	"github.com/coreycole/datastarui/components/joystick"
+	"github.com/coreycole/datastarui/ds"
+	l "github.com/coreycole/datastarui/layouts"
+)
+
+templ JoystickPage(rootArgs l.RootArgs) {
+	{{
+		synced := joystick.Local("synced")
+	}}
+	@l.Root(rootArgs) {
+		<link rel="stylesheet" href="/css/dsui/joystick.css"/>
+		@joystick.Script("/js/dsui/joystick.js")
+		<div class="space-y-8" id="joystick-demo-root">
+			@l.ComponentPageBreadcrumbs("Joystick")
+			<div class="space-y-2">
+				<h1 class="text-3xl font-bold tracking-tight">Joystick</h1>
+				<p class="text-lg text-muted-foreground">
+					Mobile-friendly 2D virtual thumbstick with optional x/y axis lock, pointer capture, keyboard fallback, bubbling DOM CustomEvents, and opt-in Datastar signal sync.
+				</p>
+			</div>
+
+			<!-- Demo 1: Full 2D Event-First -->
+			<section class="space-y-4 rounded-lg border p-6">
+				<div class="space-y-1">
+					<h2 class="text-xl font-semibold">Full 2D (Event-First Default)</h2>
+					<p class="text-sm text-muted-foreground">
+						Emits <code>dsui:joystick:start</code>, <code>dsui:joystick:move</code>, and <code>dsui:joystick:end</code> with zero Datastar signal overhead. Supports touch/mouse drag and focused Arrow/WASD keys.
+					</p>
+				</div>
+				<div class="flex flex-wrap items-center gap-6">
+					@joystick.Joystick(joystick.Props{
+						Name:  "_move",
+						Label: "2D movement joystick",
+						Attrs: ds.Morph("joy-2d"),
+					})
+					<div
+						id="joy-2d-out"
+						class="font-mono text-sm space-y-1"
+						data-x="0"
+						data-y="0"
+						data-mag="0"
+						data-active="false"
+						data-last-event="none"
+						data-move-count="0"
+					>
+						<div>x: <span class="js-x">0</span>, y: <span class="js-y">0</span></div>
+						<div>mag: <span class="js-mag">0</span>, active: <span class="js-active">false</span></div>
+						<div>last: <span class="js-last">none</span> (moves: <span class="js-moves">0</span>)</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Demo 2: Axis Lock (X-only and Y-only) -->
+			<section class="space-y-4 rounded-lg border p-6">
+				<div class="space-y-1">
+					<h2 class="text-xl font-semibold">Axis Lock (X-Only &amp; Y-Only)</h2>
+					<p class="text-sm text-muted-foreground">
+						Locks both pointer/touch drag and keyboard input to a single axis. X-lock ignores up/down keys; Y-lock ignores left/right keys.
+					</p>
+				</div>
+				<div class="grid gap-6 sm:grid-cols-2">
+					<div class="flex items-center gap-4">
+						@joystick.Joystick(joystick.Props{
+							Name:  "_xonly",
+							Label: "Horizontal joystick",
+							Axis:  joystick.AxisX,
+							Attrs: ds.Morph("joy-x"),
+						})
+						<div id="joy-x-out" class="font-mono text-sm space-y-1" data-x="0" data-y="0" data-active="false" data-last-event="none" data-move-count="0">
+							<div class="font-sans font-medium">AxisX</div>
+							<div>x: <span class="js-x">0</span>, y: <span class="js-y">0</span></div>
+							<div>active: <span class="js-active">false</span></div>
+						</div>
+					</div>
+					<div class="flex items-center gap-4">
+						@joystick.Joystick(joystick.Props{
+							Name:  "_yonly",
+							Label: "Vertical joystick",
+							Axis:  joystick.AxisY,
+							Attrs: ds.Morph("joy-y"),
+						})
+						<div id="joy-y-out" class="font-mono text-sm space-y-1" data-x="0" data-y="0" data-active="false" data-last-event="none" data-move-count="0">
+							<div class="font-sans font-medium">AxisY</div>
+							<div>x: <span class="js-x">0</span>, y: <span class="js-y">0</span></div>
+							<div>active: <span class="js-active">false</span></div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Demo 3: Dual-Stick Independent Multi-Touch -->
+			<section class="space-y-4 rounded-lg border p-6">
+				<div class="space-y-1">
+					<h2 class="text-xl font-semibold">Dual-Stick (Independent Pointers)</h2>
+					<p class="text-sm text-muted-foreground">
+						Each joystick tracks only its own captured <code>pointerId</code>, so two joysticks operate independently on multi-touch screens.
+					</p>
+				</div>
+				<div class="grid gap-6 sm:grid-cols-2">
+					<div class="flex items-center gap-4">
+						@joystick.Joystick(joystick.Props{
+							Name:  "_left",
+							Label: "Left stick",
+							Attrs: ds.Morph("joy-left"),
+						})
+						<div id="joy-left-out" class="font-mono text-sm space-y-1" data-x="0" data-y="0" data-active="false" data-last-event="none" data-move-count="0">
+							<div class="font-sans font-medium">Left</div>
+							<div>x: <span class="js-x">0</span>, y: <span class="js-y">0</span></div>
+							<div>active: <span class="js-active">false</span></div>
+						</div>
+					</div>
+					<div class="flex items-center gap-4">
+						@joystick.Joystick(joystick.Props{
+							Name:  "_right",
+							Label: "Right stick",
+							Attrs: ds.Morph("joy-right"),
+						})
+						<div id="joy-right-out" class="font-mono text-sm space-y-1" data-x="0" data-y="0" data-active="false" data-last-event="none" data-move-count="0">
+							<div class="font-sans font-medium">Right</div>
+							<div>x: <span class="js-x">0</span>, y: <span class="js-y">0</span></div>
+							<div>active: <span class="js-active">false</span></div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Demo 4: Opt-in Datastar Signal Sync -->
+			<section class="space-y-4 rounded-lg border p-6">
+				<div class="space-y-1">
+					<h2 class="text-xl font-semibold">Opt-In Datastar Signal Sync</h2>
+					<p class="text-sm text-muted-foreground">
+						With <code>SyncSignals: true</code> and <code>ThrottleMs: 50</code>, events mirror into <code>$_synced.*</code> via typed <code>joystick.Local("synced")</code> accessors.
+					</p>
+				</div>
+				<div class="flex flex-wrap items-center gap-6" { synced.Signals()... }>
+					@joystick.Joystick(joystick.Props{
+						Name:        synced.Namespace.Path(),
+						Label:       "Signal-synced joystick",
+						SyncSignals: true,
+						ThrottleMs:  50,
+						Attrs:       ds.Morph("joy-sync"),
+					})
+					<div id="joy-sync-out" class="font-mono text-sm space-y-1">
+						<div>
+							x: <span id="joy-sync-x" { ds.TextExpr(synced.X.Ref() + ".toFixed(2)")... }>0.00</span>,
+							y: <span id="joy-sync-y" { ds.TextExpr(synced.Y.Ref() + ".toFixed(2)")... }>0.00</span>
+						</div>
+						<div>
+							active: <span id="joy-sync-active" { ds.Text(synced.Active)... }>false</span>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<script type="module">
+			const map = {
+				_move: "joy-2d-out",
+				_xonly: "joy-x-out",
+				_yonly: "joy-y-out",
+				_left: "joy-left-out",
+				_right: "joy-right-out",
+			};
+			const root = document.getElementById("joystick-demo-root");
+			for (const type of ["start", "move", "end"]) {
+				root.addEventListener(`dsui:joystick:${type}`, (ev) => {
+					const d = ev.detail;
+					const outId = map[d.name];
+					if (!outId) return;
+					const out = document.getElementById(outId);
+					if (!out) return;
+					out.dataset.x = String(d.x);
+					out.dataset.y = String(d.y);
+					out.dataset.mag = String(d.magnitude);
+					out.dataset.active = String(d.active);
+					out.dataset.lastEvent = type;
+					if (type === "move") {
+						out.dataset.moveCount = String((Number(out.dataset.moveCount) || 0) + 1);
+					}
+					const set = (sel, val) => { const n = out.querySelector(sel); if (n) n.textContent = val; };
+					set(".js-x", d.x.toFixed(2));
+					set(".js-y", d.y.toFixed(2));
+					set(".js-mag", d.magnitude.toFixed(2));
+					set(".js-active", String(d.active));
+					set(".js-last", type);
+					set(".js-moves", out.dataset.moveCount);
+				});
+			}
+		</script>
+	}
+}

@@ -1,0 +1,8 @@
+package badge
+
+// Badge renders a small status label.
+templ Badge(props Props) {
+	<span data-slot="badge" class={ badgeVariants(props.Variant, props.Class) } { props.Attributes... }>
+		{ children... }
+	</span>
+}

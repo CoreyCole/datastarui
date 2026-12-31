@@ -36,7 +36,7 @@ func Button(args ButtonArgs) templ.Component {
 		}
 
 		// Generate the CSS classes using our variant system
-		classes := buttonVariants(args.Variant, args.Size, args.Class)
+		classes := buttonVariants(string(args.Variant), string(args.Size), args.Class)
 		if args.AsChild {
 			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<!-- AsChild is wrapper compatibility only; it does not transfer child attributes. --> ")
 			if templ_7745c5c3_Err != nil {
@@ -174,7 +174,7 @@ func LinkButton(args LinkButtonArgs) templ.Component {
 			templ_7745c5c3_Var7 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		classes := buttonVariants(args.Variant, args.Size, args.Class)
+		classes := buttonVariants(string(args.Variant), string(args.Size), args.Class)
 		var templ_7745c5c3_Var8 = []any{classes}
 		templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_Var8...)
 		if templ_7745c5c3_Err != nil {
