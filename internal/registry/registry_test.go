@@ -61,7 +61,7 @@ func TestComponentManifestIncludesCompletePublicSource(t *testing.T) {
 // copied component always compiles.
 func TestRegistryCoversSourceImports(t *testing.T) {
 	reg := Default()
-	root := "../bundle/src"
+	root := "../bundle/_src"
 	for name, m := range reg.Components {
 		deps, err := reg.Resolve(append([]string{name}, m.Dependencies...))
 		if err != nil {

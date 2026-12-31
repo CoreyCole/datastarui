@@ -45,6 +45,8 @@ in this binary. Only github.com/coreycole/datastarui/ds is imported as a Go pack
 		newCopyCommand(ctx, "update", "Refresh installed components, skipping customized files", opts, copycmd.Update),
 		newDiffCommand(ctx, opts),
 		newDoctorCommand(ctx, opts),
+		newListCommand(),
+		newShowCommand(),
 		newE2ECommand(ctx),
 	)
 	return cmd

@@ -12,7 +12,7 @@ import (
 )
 
 // SnapshotDir is the committed snapshot directory, relative to the repo root.
-const SnapshotDir = "internal/bundle/src"
+const SnapshotDir = "internal/bundle/_src"
 
 // snapshotRoots are the repo paths the copy-in CLI may read.
 var snapshotRoots = []string{"components", "utils", "tailwind", "static/css/theme.css", "catalog.json"}
@@ -139,7 +139,7 @@ func SnapshotDrift(root string) ([]string, error) {
 // Embedded returns the embedded snapshot rooted like the repository
 // (components/..., utils/..., catalog.json).
 func Embedded() fs.FS {
-	sub, err := fs.Sub(FS, "src")
+	sub, err := fs.Sub(FS, "_src")
 	if err != nil {
 		panic(fmt.Sprintf("bundle: %v", err))
 	}

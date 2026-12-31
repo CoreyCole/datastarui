@@ -1,3 +1,490 @@
 {
-  "components": []
+  "install": "datastarui add <name>...",
+  "target": "ui/dsui/<name>/",
+  "goImport": "github.com/coreycole/datastarui/ds",
+  "components": [
+    {
+      "name": "avatar",
+      "description": "Initials or image avatar.",
+      "files": [
+        "avatar/args.go",
+        "avatar/avatar.templ"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@avatar.Avatar(avatar.AvatarArgs{})"
+    },
+    {
+      "name": "badge",
+      "description": "Small status label with typed variants.",
+      "files": [
+        "badge/args.go",
+        "badge/badge.templ",
+        "badge/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@badge.Badge(badge.Props{Variant: badge.VariantSecondary}) { Done }"
+    },
+    {
+      "name": "breadcrumb",
+      "description": "Breadcrumb navigation trail.",
+      "files": [
+        "breadcrumb/args.go",
+        "breadcrumb/breadcrumb.templ",
+        "breadcrumb/fromitems.templ",
+        "breadcrumb/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@breadcrumb.Breadcrumb(breadcrumb.BreadcrumbArgs{}) { ... }"
+    },
+    {
+      "name": "button",
+      "description": "Button and link button with typed variants and sizes; 44px tall on mobile.",
+      "files": [
+        "button/args.go",
+        "button/button.templ",
+        "button/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@button.Button(button.Props{Variant: button.VariantOutline}) { Save }"
+    },
+    {
+      "name": "calendar",
+      "description": "Calendar date grid driven by signals.",
+      "files": [
+        "calendar/args.go",
+        "calendar/calendar.templ",
+        "calendar/expressions.go",
+        "calendar/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@calendar.Calendar(calendar.CalendarArgs{})"
+    },
+    {
+      "name": "card",
+      "description": "Card container with header, title, content and footer parts.",
+      "files": [
+        "card/args.go",
+        "card/card.templ",
+        "card/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@card.Card(card.Props{}) { @card.CardContent(card.CardContentArgs{}) { ... } }"
+    },
+    {
+      "name": "checkbox",
+      "description": "Checkbox bound to a signal.",
+      "files": [
+        "checkbox/args.go",
+        "checkbox/checkbox.templ",
+        "checkbox/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@checkbox.Checkbox(checkbox.CheckboxArgs{ID: \"done\"})"
+    },
+    {
+      "name": "dateinput",
+      "description": "Text input for dates.",
+      "files": [
+        "dateinput/args.go",
+        "dateinput/dateinput.templ",
+        "dateinput/expressions.go"
+      ],
+      "deps": [
+        "input",
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@dateinput.DateInput(dateinput.DateInputArgs{})"
+    },
+    {
+      "name": "datepicker",
+      "description": "Date input with a calendar popover.",
+      "files": [
+        "datepicker/README.md",
+        "datepicker/args.go",
+        "datepicker/datepicker.templ",
+        "datepicker/expressions.go",
+        "datepicker/variants.go"
+      ],
+      "deps": [
+        "calendar",
+        "dateinput",
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@datepicker.DatePicker(datepicker.DatePickerArgs{})"
+    },
+    {
+      "name": "dialog",
+      "description": "Modal dialog.",
+      "files": [
+        "dialog/args.go",
+        "dialog/dialog.templ",
+        "dialog/expressions.go",
+        "dialog/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@dialog.Dialog(dialog.DialogArgs{ID: \"edit\"}) { ... }"
+    },
+    {
+      "name": "dropdown",
+      "description": "Dropdown menu.",
+      "files": [
+        "dropdown/args.go",
+        "dropdown/dropdown.templ",
+        "dropdown/expressions.go",
+        "dropdown/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@dropdown.DropdownMenu(dropdown.DropdownMenuArgs{}) { ... }"
+    },
+    {
+      "name": "empty",
+      "description": "Empty state with title, description and optional action.",
+      "files": [
+        "empty/args.go",
+        "empty/empty.templ"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@empty.Empty(empty.Props{Title: \"No todos yet\"})"
+    },
+    {
+      "name": "form",
+      "description": "Form wrapper that submits with colon syntax and __prevent; includes label, item and morphable message parts.",
+      "files": [
+        "form/args.go",
+        "form/form.templ",
+        "form/variants.go"
+      ],
+      "deps": [
+        "label",
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@form.Form(form.FormArgs{ID: \"todo\", Action: \"./todos\"}) { ... }"
+    },
+    {
+      "name": "infinitescroll",
+      "description": "Loads more items when the sentinel scrolls into view.",
+      "files": [
+        "infinitescroll/INTEGRATION.md",
+        "infinitescroll/args.go",
+        "infinitescroll/infinitescroll.templ",
+        "infinitescroll/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@infinitescroll.InfiniteScroll(infinitescroll.InfiniteScrollArgs{})"
+    },
+    {
+      "name": "input",
+      "description": "Text input; 44px tall on mobile.",
+      "files": [
+        "input/args.go",
+        "input/input.templ",
+        "input/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@input.Input(input.Props{ID: \"title\", Name: \"title\"})"
+    },
+    {
+      "name": "label",
+      "description": "Form label.",
+      "files": [
+        "label/args.go",
+        "label/label.templ",
+        "label/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@label.Label(label.LabelArgs{For: \"title\"}) { Title }"
+    },
+    {
+      "name": "list",
+      "description": "Plain <ul> or <ol> with <li> items and morph attributes.",
+      "files": [
+        "list/args.go",
+        "list/list.templ"
+      ],
+      "deps": [],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@list.List(list.Props{Attributes: ds.Morph(\"todo-list\")}) { ... }"
+    },
+    {
+      "name": "popover",
+      "description": "Anchored popover with trigger and content parts.",
+      "files": [
+        "popover/args.go",
+        "popover/expressions.go",
+        "popover/popover.templ",
+        "popover/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@popover.PopoverContent(popover.PopoverContentArgs{}) { ... }"
+    },
+    {
+      "name": "select",
+      "description": "Custom select listbox.",
+      "files": [
+        "select/args.go",
+        "select/expressions.go",
+        "select/select.templ",
+        "select/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@selectcomponent.Select(selectcomponent.SelectArgs{ID: \"pick\"})"
+    },
+    {
+      "name": "sheet",
+      "description": "Side sheet overlay.",
+      "files": [
+        "sheet/args.go",
+        "sheet/expressions.go",
+        "sheet/sheet.templ",
+        "sheet/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@sheet.Sheet(sheet.SheetArgs{ID: \"menu\"}) { ... }"
+    },
+    {
+      "name": "sidebar",
+      "description": "App sidebar with mobile drawer.",
+      "files": [
+        "sidebar/args.go",
+        "sidebar/expressions.go",
+        "sidebar/hamburger.templ",
+        "sidebar/sidebar.templ",
+        "sidebar/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@sidebar.SidebarDesktop(sidebar.SidebarDesktopArgs{}) { ... }"
+    },
+    {
+      "name": "tabs",
+      "description": "Tab list and panels.",
+      "files": [
+        "tabs/args.go",
+        "tabs/expressions.go",
+        "tabs/tabs.templ",
+        "tabs/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@tabs.Tabs(tabs.TabsArgs{ID: \"tabs\"}) { ... }"
+    },
+    {
+      "name": "textarea",
+      "description": "Multi-line text input.",
+      "files": [
+        "textarea/args.go",
+        "textarea/textarea.templ",
+        "textarea/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@textarea.Textarea(textarea.TextareaArgs{ID: \"notes\"})"
+    },
+    {
+      "name": "themetoggle",
+      "description": "Light/dark theme toggle button.",
+      "files": [
+        "themetoggle/args.go",
+        "themetoggle/themetoggle.templ"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@themetoggle.ThemeToggle(themetoggle.ThemeToggleArgs{})"
+    },
+    {
+      "name": "toast",
+      "description": "Toast notifications.",
+      "files": [
+        "toast/INTEGRATION.md",
+        "toast/README.md",
+        "toast/args.go",
+        "toast/expressions.go",
+        "toast/toast.templ",
+        "toast/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@toast.ToastContainer(toast.ToastContainerArgs{})"
+    },
+    {
+      "name": "tooltip",
+      "description": "Hover tooltip with trigger and content parts.",
+      "files": [
+        "tooltip/args.go",
+        "tooltip/expressions.go",
+        "tooltip/tooltip.templ",
+        "tooltip/variants.go"
+      ],
+      "deps": [
+        "utils"
+      ],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {},
+      "snippet": "@tooltip.TooltipContent(tooltip.TooltipContentArgs{}) { ... }"
+    }
+  ]
 }

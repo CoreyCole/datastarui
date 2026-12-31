@@ -1,0 +1,42 @@
+# DatastarUI
+
+DatastarUI components are copied into an app as templ source so they can be customized. Only github.com/coreycole/datastarui/ds is imported as a Go package.
+
+## Install
+
+Run from the app directory. The module path comes from go.mod and the target defaults to ./ui/dsui.
+
+    datastarui add button input form
+
+Then import the copy, for example example.com/app/ui/dsui/button, run go tool templ generate, and import ui/dsui/theme.css from the app Tailwind entry.
+
+Other commands: datastarui list [--json], datastarui show <name> [--json], datastarui diff [--patch], datastarui update [name...], datastarui doctor.
+
+## Components
+
+- avatar: Initials or image avatar. @avatar.Avatar(avatar.AvatarArgs{})
+- badge: Small status label with typed variants. @badge.Badge(badge.Props{Variant: badge.VariantSecondary}) { Done }
+- breadcrumb: Breadcrumb navigation trail. @breadcrumb.Breadcrumb(breadcrumb.BreadcrumbArgs{}) { ... }
+- button: Button and link button with typed variants and sizes; 44px tall on mobile. @button.Button(button.Props{Variant: button.VariantOutline}) { Save }
+- calendar: Calendar date grid driven by signals. @calendar.Calendar(calendar.CalendarArgs{})
+- card: Card container with header, title, content and footer parts. @card.Card(card.Props{}) { @card.CardContent(card.CardContentArgs{}) { ... } }
+- checkbox: Checkbox bound to a signal. @checkbox.Checkbox(checkbox.CheckboxArgs{ID: "done"})
+- dateinput: Text input for dates. @dateinput.DateInput(dateinput.DateInputArgs{})
+- datepicker: Date input with a calendar popover. @datepicker.DatePicker(datepicker.DatePickerArgs{})
+- dialog: Modal dialog. @dialog.Dialog(dialog.DialogArgs{ID: "edit"}) { ... }
+- dropdown: Dropdown menu. @dropdown.DropdownMenu(dropdown.DropdownMenuArgs{}) { ... }
+- empty: Empty state with title, description and optional action. @empty.Empty(empty.Props{Title: "No todos yet"})
+- form: Form wrapper that submits with colon syntax and __prevent; includes label, item and morphable message parts. @form.Form(form.FormArgs{ID: "todo", Action: "./todos"}) { ... }
+- infinitescroll: Loads more items when the sentinel scrolls into view. @infinitescroll.InfiniteScroll(infinitescroll.InfiniteScrollArgs{})
+- input: Text input; 44px tall on mobile. @input.Input(input.Props{ID: "title", Name: "title"})
+- label: Form label. @label.Label(label.LabelArgs{For: "title"}) { Title }
+- list: Plain <ul> or <ol> with <li> items and morph attributes. @list.List(list.Props{Attributes: ds.Morph("todo-list")}) { ... }
+- popover: Anchored popover with trigger and content parts. @popover.PopoverContent(popover.PopoverContentArgs{}) { ... }
+- select: Custom select listbox. @selectcomponent.Select(selectcomponent.SelectArgs{ID: "pick"})
+- sheet: Side sheet overlay. @sheet.Sheet(sheet.SheetArgs{ID: "menu"}) { ... }
+- sidebar: App sidebar with mobile drawer. @sidebar.SidebarDesktop(sidebar.SidebarDesktopArgs{}) { ... }
+- tabs: Tab list and panels. @tabs.Tabs(tabs.TabsArgs{ID: "tabs"}) { ... }
+- textarea: Multi-line text input. @textarea.Textarea(textarea.TextareaArgs{ID: "notes"})
+- themetoggle: Light/dark theme toggle button. @themetoggle.ThemeToggle(themetoggle.ThemeToggleArgs{})
+- toast: Toast notifications. @toast.ToastContainer(toast.ToastContainerArgs{})
+- tooltip: Hover tooltip with trigger and content parts. @tooltip.TooltipContent(tooltip.TooltipContentArgs{}) { ... }

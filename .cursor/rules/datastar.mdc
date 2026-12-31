@@ -435,7 +435,7 @@ data-show="$count >= 10"
 data-on:click="$count++; $message = 'Updated'; @post('/api/update')"
 
 // Multi-line (semicolons required)
-data-on:submit="
+data-on:submit__prevent="
     $errors = {};
     @post('/api/form')
 "

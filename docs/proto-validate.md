@@ -135,7 +135,7 @@ if args.FormDataFields != nil && len(args.FormDataFields) > 0 {
 ```html
 <form
     id="login"
-    data-on:submit="@post('/connect/...AuthService/Login', {
+    data-on:submit__prevent="@post('/connect/...AuthService/Login', {
         contentType: 'json',
         filterSignals: {include: /^(formId|login\.)/}
     })"
