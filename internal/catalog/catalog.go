@@ -64,6 +64,7 @@ var descriptions = map[string]meta{
 	"form":           {"Form wrapper that submits with colon syntax and __prevent; includes label, item and morphable message parts.", "@form.Form(form.FormArgs{ID: \"todo\", Action: \"./todos\"}) { ... }"},
 	"infinitescroll": {"Loads more items when the sentinel scrolls into view.", "@infinitescroll.InfiniteScroll(infinitescroll.InfiniteScrollArgs{})"},
 	"input":          {"Text input; 44px tall on mobile.", "@input.Input(input.Props{ID: \"title\", Name: \"title\"})"},
+	"joystick":       {"Virtual 2D thumbstick with optional x/y axis lock, pointer capture, keyboard fallback, CustomEvents, and opt-in Datastar signal sync.", "@joystick.Joystick(joystick.Props{Name: \"_move\", Label: \"Move\"})"},
 	"label":          {"Form label.", "@label.Label(label.LabelArgs{For: \"title\"}) { Title }"},
 	"list":           {"Plain <ul> or <ol> with <li> items and morph attributes.", "@list.List(list.Props{Attributes: ds.Morph(\"todo-list\")}) { ... }"},
 	"popover":        {"Anchored popover with trigger and content parts.", "@popover.PopoverContent(popover.PopoverContentArgs{}) { ... }"},
@@ -75,6 +76,15 @@ var descriptions = map[string]meta{
 	"themetoggle":    {"Light/dark theme toggle button.", "@themetoggle.ThemeToggle(themetoggle.ThemeToggleArgs{})"},
 	"toast":          {"Toast notifications.", "@toast.ToastContainer(toast.ToastContainerArgs{})"},
 	"tooltip":        {"Hover tooltip with trigger and content parts.", "@tooltip.TooltipContent(tooltip.TooltipContentArgs{}) { ... }"},
+}
+
+var componentSignals = map[string]Signals{
+	"joystick": {
+		Prop:    "Name",
+		Default: "_joystick",
+		Fields:  []string{"x", "y", "magnitude", "angle", "active"},
+		Events:  []string{"dsui:joystick:start", "dsui:joystick:move", "dsui:joystick:end"},
+	},
 }
 
 // Build returns the catalog for the default registry.
@@ -98,7 +108,7 @@ func Build() (Catalog, error) {
 		if deps == nil {
 			deps = []string{}
 		}
-		e := Entry{Name: name, Description: m.description, Snippet: m.snippet, Deps: deps, CSS: []string{"theme.css", "tailwind/utilities.css"}}
+		e := Entry{Name: name, Description: m.description, Snippet: m.snippet, Deps: deps, CSS: []string{"theme.css", "tailwind/utilities.css"}, Signals: componentSignals[name]}
 		for _, f := range reg.Components[name].Files {
 			e.Files = append(e.Files, strings.TrimPrefix(f, "components/"))
 		}
@@ -141,6 +151,9 @@ func LLMS() ([]byte, error) {
 	b.WriteString("## Components\n\n")
 	for _, e := range c.Components {
 		fmt.Fprintf(&b, "- %s: %s %s\n", e.Name, e.Description, e.Snippet)
+		if len(e.Signals.Fields) > 0 || len(e.Signals.Events) > 0 {
+			fmt.Fprintf(&b, "  signals(%s=%s): [%s]; events: [%s]\n", e.Signals.Prop, e.Signals.Default, strings.Join(e.Signals.Fields, ", "), strings.Join(e.Signals.Events, ", "))
+		}
 	}
 	return []byte(b.String()), nil
 }

@@ -29,6 +29,8 @@ Other commands: datastarui list [--json], datastarui show <name> [--json], datas
 - form: Form wrapper that submits with colon syntax and __prevent; includes label, item and morphable message parts. @form.Form(form.FormArgs{ID: "todo", Action: "./todos"}) { ... }
 - infinitescroll: Loads more items when the sentinel scrolls into view. @infinitescroll.InfiniteScroll(infinitescroll.InfiniteScrollArgs{})
 - input: Text input; 44px tall on mobile. @input.Input(input.Props{ID: "title", Name: "title"})
+- joystick: Virtual 2D thumbstick with optional x/y axis lock, pointer capture, keyboard fallback, CustomEvents, and opt-in Datastar signal sync. @joystick.Joystick(joystick.Props{Name: "_move", Label: "Move"})
+  signals(Name=_joystick): [x, y, magnitude, angle, active]; events: [dsui:joystick:start, dsui:joystick:move, dsui:joystick:end]
 - label: Form label. @label.Label(label.LabelArgs{For: "title"}) { Title }
 - list: Plain <ul> or <ol> with <li> items and morph attributes. @list.List(list.Props{Attributes: ds.Morph("todo-list")}) { ... }
 - popover: Anchored popover with trigger and content parts. @popover.PopoverContent(popover.PopoverContentArgs{}) { ... }

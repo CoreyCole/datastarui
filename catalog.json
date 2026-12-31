@@ -283,6 +283,39 @@
       "snippet": "@input.Input(input.Props{ID: \"title\", Name: \"title\"})"
     },
     {
+      "name": "joystick",
+      "description": "Virtual 2D thumbstick with optional x/y axis lock, pointer capture, keyboard fallback, CustomEvents, and opt-in Datastar signal sync.",
+      "files": [
+        "joystick/joystick.css",
+        "joystick/joystick.js",
+        "joystick/joystick.templ",
+        "joystick/props.go",
+        "joystick/state.go"
+      ],
+      "deps": [],
+      "css": [
+        "theme.css",
+        "tailwind/utilities.css"
+      ],
+      "signals": {
+        "prop": "Name",
+        "default": "_joystick",
+        "fields": [
+          "x",
+          "y",
+          "magnitude",
+          "angle",
+          "active"
+        ],
+        "events": [
+          "dsui:joystick:start",
+          "dsui:joystick:move",
+          "dsui:joystick:end"
+        ]
+      },
+      "snippet": "@joystick.Joystick(joystick.Props{Name: \"_move\", Label: \"Move\"})"
+    },
+    {
       "name": "label",
       "description": "Form label.",
       "files": [

@@ -51,6 +51,7 @@ func Default() Registry {
 		"form":           component("form", []string{"args.go", "form.templ", "variants.go"}, "label", "utils"),
 		"infinitescroll": component("infinitescroll", []string{"INTEGRATION.md", "args.go", "infinitescroll.templ", "variants.go"}, "utils"),
 		"input":          component("input", []string{"args.go", "input.templ", "variants.go"}, "utils"),
+		"joystick":       component("joystick", []string{"joystick.css", "joystick.js", "joystick.templ", "props.go", "state.go"}),
 		"label":          component("label", []string{"args.go", "label.templ", "variants.go"}, "utils"),
 		"popover":        component("popover", []string{"args.go", "expressions.go", "popover.templ", "variants.go"}, "utils"),
 		"select":         component("select", []string{"args.go", "expressions.go", "select.templ", "variants.go"}, "utils"),
