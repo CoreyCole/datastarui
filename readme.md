@@ -110,8 +110,8 @@ templ Dialog(args DialogArgs) {
 		<div
 			data-show={ signals.Signal("open") }
 			class={ backdropClasses }
-			data-on-click={ backdropClickHandler }
-			data-on-keydown__window={ escapeHandler }
+			data-on:click={ backdropClickHandler }
+			data-on:keydown__window={ escapeHandler }
 			if !args.DefaultOpen {
 				style="display: none;"
 			}
@@ -123,8 +123,8 @@ templ Dialog(args DialogArgs) {
 				role="dialog"
 				aria-modal="true"
 				tabindex="-1"
-				data-on-click="evt.stopPropagation()"
-				data-on-mount="evt.target.focus()"
+				data-on:click="evt.stopPropagation()"
+				data-on:mount="evt.target.focus()"
 			>
 				<div class={ containerClasses }>
 					{ children... }

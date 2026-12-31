@@ -144,5 +144,5 @@ func (d *datePickerPopoverHandler) buildClickOutsideHandler() string {
 	// Only close when open AND the click target is not THIS datepicker's calendar button
 	// Allow other calendar buttons to close this popover for coordination
 	datepickerSelector := fmt.Sprintf("[data-datepicker-id=\"%s\"]", d.datePickerID)
-	return d.signals.Signal("open") + " && !evt.target.closest('" + datepickerSelector + " button[data-on-click*=\"open\"]') ? " + d.signals.Set("open", "false") + " : null"
+	return d.signals.Signal("open") + " && !evt.target.closest('" + datepickerSelector + " button[data-on\\\\:click*=\"open\"]') ? " + d.signals.Set("open", "false") + " : null"
 }

@@ -263,10 +263,10 @@ import "github.com/coreycole/datastarui/utils"
 
 // Use in template:
 <div data-signals={ signals.DataSignals }>
-    <select data-bind={ signals.Signal("value") } data-on-change="@post('/api/update')">
+    <select data-bind={ signals.Signal("value") } data-on:change="@post('/api/update')">
         <option value="opt1">Option 1</option>
     </select>
-    <button data-on-click={ signals.Toggle("open") }>Toggle</button>
+    <button data-on:click={ signals.Toggle("open") }>Toggle</button>
 </div>
 ```
 
@@ -276,16 +276,16 @@ Raw HTML example (generated output):
 <!-- Initialize signals -->
 <div data-signals='{"componentName": {"value": "monokai", "open": false}}'>
     <!-- Bind input/select to signal -->
-    <select data-bind="$componentName.value" data-on-change="@post('/api/theme')">
+    <select data-bind="$componentName.value" data-on:change="@post('/api/theme')">
         <option value="monokai">Monokai</option>
     </select>
 </div>
 
 <!-- Multiple statements with semicolons -->
-<button data-on-click="$loading = true; @post('/api/action')">Submit</button>
+<button data-on:click="$loading = true; @post('/api/action')">Submit</button>
 
 <!-- Conditional actions -->
-<button data-on-click="$valid && @post('/api/save')">Save if Valid</button>
+<button data-on:click="$valid && @post('/api/save')">Save if Valid</button>
 
 <!-- Elements with IDs will be patched by SSE responses -->
 <link id="syntax-theme" rel="stylesheet" href="/css/syntax-monokai.css">
@@ -295,7 +295,7 @@ Raw HTML example (generated output):
 
 - `data-signals` - Initialize signals (format: `"signalName: value"` or JSON object)
 - `data-bind` - Bind form input/select value to signal (use $ prefix for signal reference)
-- `data-on-[event]` - Event handlers (use hyphen: `data-on-click`, `data-on-change`)
+- `data-on:[event]` - Event handlers (use colon: `data-on:click`, `data-on:change`)
 - `data-text` - Set text content based on signal
 - `data-show` - Show/hide element based on signal
 - Actions: `@get()`, `@post()` - Send requests with all signals as JSON/query params
@@ -406,7 +406,7 @@ dataClass := utils.HighlightedItem("select.highlighted", index)
 
 #### 1. **Click-Outside Handler Issues**
 
-**Problem**: `data-on-click__outside` fires immediately when clicking the element that opens a popover/dropdown, causing the "two-click" bug.
+**Problem**: `data-on:click__outside` fires immediately when clicking the element that opens a popover/dropdown, causing the "two-click" bug.
 
 **Why it happens**:
 
@@ -422,7 +422,7 @@ clickOutsideHandler := signals.Signal("open") + " ? " + signals.Set("open", "fal
 
 // ✅ GOOD: Exclude the trigger button from click-outside
 datepickerSelector := fmt.Sprintf("[data-datepicker-id=\"%s\"]", datePickerID)
-clickOutsideHandler := signals.Signal("open") + " && !evt.target.closest('" + datepickerSelector + " button[data-on-click*=\"open\"]') ? " + signals.Set("open", "false") + " : null"
+clickOutsideHandler := signals.Signal("open") + " && !evt.target.closest('" + datepickerSelector + " button[data-on\\\\:click*=\"open\"]') ? " + signals.Set("open", "false") + " : null"
 
 // ✅ BETTER: Use utility function
 clickOutsideHandler := utils.NewConditional(
@@ -434,11 +434,11 @@ clickOutsideHandler := utils.NewConditional(
 
 #### 2. **Focus Capture Conflicts**
 
-**Problem**: `data-on-focus__capture` on containers captures ALL focus events, including button clicks.
+**Problem**: `data-on:focus__capture` on containers captures ALL focus events, including button clicks.
 
 **Why it happens**:
 
-- Container has `data-on-focus__capture="$signal.open = true"`
+- Container has `data-on:focus__capture="$signal.open = true"`
 - Click calendar button → button receives focus → capture fires
 - Creates conflicts with button's own click handler
 
@@ -446,7 +446,7 @@ clickOutsideHandler := utils.NewConditional(
 
 ```go
 // ❌ BAD: Captures all focus events
-data-on-focus__capture={ signals.Set("open", "true") }
+data-on:focus__capture={ signals.Set("open", "true") }
 
 // ✅ GOOD: Only capture input focus
 focusCapture := utils.NewFocusCapture().
@@ -606,12 +606,12 @@ backdropDataClass := utils.NewDataClass().
 ### Common Datastar Attributes
 
 - `data-signals` - Initialize component state (use `signals.DataSignals`)
-- `data-on-click` - Handle click events
+- `data-on:click` - Handle click events
 - `data-text` - Display signal values
 - `data-show`/`data-hide` - Conditional visibility
 - `data-class` - Conditional CSS classes (use `utils.DataClass`)
-- `data-bind-*` - Two-way data binding
-- `data-indicator-*` - Loading states for fetch requests
+- `data-bind:*` - Two-way data binding
+- `data-indicator:*` - Loading states for fetch requests
 
 ## templ Specific Guidelines
 

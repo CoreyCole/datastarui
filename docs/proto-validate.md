@@ -135,7 +135,7 @@ if args.FormDataFields != nil && len(args.FormDataFields) > 0 {
 ```html
 <form
     id="login"
-    data-on-submit="@post('/connect/...AuthService/Login', {
+    data-on:submit="@post('/connect/...AuthService/Login', {
         contentType: 'json',
         filterSignals: {include: /^(formId|login\.)/}
     })"
@@ -415,7 +415,7 @@ templ LoginForm(args LoginFormArgs) {
             @button.Button(button.ButtonArgs{
                 Type: "submit",
                 Attributes: templ.Attributes{
-                    "data-attr-disabled": "$fetching",
+                    "data-attr:disabled": "$fetching",
                 },
             }) {
                 <span data-show="!$fetching">Sign In</span>

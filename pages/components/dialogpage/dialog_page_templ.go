@@ -611,7 +611,7 @@ func DialogPage(rootArgs l.RootArgs) templ.Component {
 						Action: "/dialog/dialog-page/form-submit",
 						Class:  "space-y-6",
 						Attributes: templ.Attributes{
-							"data-indicator-fetching": "",
+							"data-indicator:fetching": "",
 							"data-target":             "#form_dialog_errors",
 						},
 					}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var16), templ_7745c5c3_Buffer)

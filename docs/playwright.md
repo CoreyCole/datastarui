@@ -103,7 +103,7 @@ test('button component with signals', async ({ page }) => {
   const initialState = await buttonSignals.getAttribute('data-signals');
   
   // Interact with component
-  await page.click('button[data-on-click]');
+  await page.click('button[data-on\\:click]');
   
   // Verify signal update
   await page.waitForTimeout(100);

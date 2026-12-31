@@ -1377,7 +1377,7 @@ func CheckboxPage(rootArgs l.RootArgs) templ.Component {
 								Action: "/forms/checkbox-demo",
 								Class:  "space-y-4",
 								Attributes: templ.Attributes{
-									"data-indicator-fetching": "",
+									"data-indicator:fetching": "",
 								},
 							}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var48), templ_7745c5c3_Buffer)
 							if templ_7745c5c3_Err != nil {

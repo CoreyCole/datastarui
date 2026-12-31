@@ -666,7 +666,7 @@ func FormPage(rootArgs l.RootArgs) templ.Component {
 						templ_7745c5c3_Err = button.Button(button.ButtonArgs{
 							Type: "submit",
 							Attributes: templ.Attributes{
-								"data-indicator-fetching": "",
+								"data-indicator:fetching": "",
 								"data-attr:disabled":      "$fetching",
 								"data-text":               "$fetching ? 'Submitting...' : 'Submit'",
 							},

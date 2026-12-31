@@ -16,9 +16,9 @@ When using external scripts, pass data via arguments and return results or dispa
 
 ```go
 // Synchronous function call
-<div data-signals-result="''">
-    <input data-bind-foo
-           data-on-input="$result = myfunction($foo)"
+<div data-signals:result="''">
+    <input data-bind:foo
+           data-on:input="$result = myfunction($foo)"
     >
     <span data-text="$result"></span>
 </div>
@@ -34,11 +34,11 @@ function myfunction(data) {
 
 ```go
 // Asynchronous function with custom event
-<div data-signals-result="''"
-     data-on-mycustomevent__window="$result = evt.detail.value"
+<div data-signals:result="''"
+     data-on:mycustomevent__window="$result = evt.detail.value"
 >
-    <input data-bind-foo
-           data-on-input="myfunction($foo)"
+    <input data-bind:foo
+           data-on:input="myfunction($foo)"
     >
     <span data-text="$result"></span>
 </div>
@@ -59,11 +59,11 @@ Web components create reusable, encapsulated custom elements with no external de
 
 ```go
 // Using web component with attribute binding
-<div data-signals-result="''">
-    <input data-bind-foo />
+<div data-signals:result="''">
+    <input data-bind:foo />
     <my-component
-        data-attr-src="$foo"
-        data-on-mycustomevent="$result = evt.detail.value"
+        data-attr:src="$foo"
+        data-on:mycustomevent="$result = evt.detail.value"
     ></my-component>
     <span data-text="$result"></span>
 </div>

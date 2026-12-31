@@ -2401,12 +2401,12 @@ type TemplCounterSignals struct {
 templ templCounterExampleButtons() {
 	<div>
 		<button
-			data-on-click="@post('/examples/templ_counter/increment/global')" 
+			data-on:click="@post('/examples/templ_counter/increment/global')" 
 		>
 			Increment Global
 		</button>
 		<button
-			data-on-click={ datastar.PostSSE('/examples/templ_counter/increment/user') }
+			data-on:click={ datastar.PostSSE('/examples/templ_counter/increment/user') }
 			<!-- Alternative: Using Datastar SDK sugar--> 
 		>
 			Increment User
@@ -2445,7 +2445,7 @@ Note that Datastar doesn't promote the use of forms because they are ill-suited 
 :::note
 `data-signals` is a special attribute that Datastar uses to merge one or more signals into the existing signals. In the example, we store $global and $user when we initially render the container. 
 
-`data-on-click="@post('/examples/templ_counter/increment/global')"` is an attribute expression that says "When this element is clicked, send a POST request to the server to the specified URL". The `@post` is an action that is a sandboxed function that knows about things like signals.
+`data-on:click="@post('/examples/templ_counter/increment/global')"` is an attribute expression that says "When this element is clicked, send a POST request to the server to the specified URL". The `@post` is an action that is a sandboxed function that knows about things like signals.
 
 `data-text="$global"` is an attribute expression that says "replace the contents of this element with the value of the `global` signal in the store". This is a reactive signal that will update the page when the value changes, which we'll see in a moment.
 :::

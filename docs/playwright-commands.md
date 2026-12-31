@@ -30,7 +30,7 @@ mcp__playwright__playwright_navigate http://localhost:4242/components/calendar
 # Click with specific selectors
 mcp__playwright__playwright_click "button[type='button']"
 mcp__playwright__playwright_click "[data-select-id='test'] [data-slot='select-trigger']"
-mcp__playwright__playwright_click "[data-datepicker-id='single_date'] button[data-on-click*='open']"
+mcp__playwright__playwright_click "[data-datepicker-id='single_date'] button[data-on\:click*='open']"
 
 # Click calendar day buttons (specific to avoid overlaps)
 mcp__playwright__playwright_click "[data-datepicker-id='range_date'] [data-slot='datepicker-popover'] button:has-text('15')"
@@ -164,7 +164,7 @@ mcp__playwright__playwright_evaluate "getComputedStyle(document.querySelector('.
 
 ```bash
 # Calendar icon button
-"[data-datepicker-id='picker_id'] button[data-on-click*='open']"
+"[data-datepicker-id='picker_id'] button[data-on\:click*='open']"
 
 # Popover container
 "[data-datepicker-id='picker_id'] [data-slot='datepicker-popover']"
@@ -180,7 +180,7 @@ mcp__playwright__playwright_evaluate "getComputedStyle(document.querySelector('.
 
 ```bash
 # Month navigation
-"[data-slot='calendar'] button[data-on-click*='currentDate']"
+"[data-slot='calendar'] button[data-on\:click*='currentDate']"
 
 # Day buttons
 "[data-slot='calendar'] button[data-calendar-day]"
