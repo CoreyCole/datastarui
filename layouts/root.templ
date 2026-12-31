@@ -124,12 +124,11 @@ templ Root(args RootArgs) {
 				initTheme();
 			</script>
 			<!-- Datastar library for reactive components -->
-			<script type="module">
-				import('/js/datastar-pro-v1.js').catch((error) => {
-					console.warn('Datastar Pro asset unavailable; falling back to public Datastar bundle', error);
-					return import('https://cdn.jsdelivr.net/gh/starfederation/datastar@v1.0.1/bundles/datastar.js');
-				});
-			</script>
+			if args.DatastarProAvailable {
+				<script type="module" src="/js/datastar-pro-v1.js"></script>
+			} else {
+				<script type="module" src="https://cdn.jsdelivr.net/gh/starfederation/datastar@v1.0.1/bundles/datastar.js"></script>
+			}
 			if args.InspectorEnabled {
 				<script type="module" src="/js/datastar-inspector.js"></script>
 			}
