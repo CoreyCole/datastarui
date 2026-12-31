@@ -121,10 +121,14 @@ templ renderSelectOptions(selectID string, options []SelectOptionArgs) {
 	{{
 		// Group options by their Group field
 		groupedOptions := make(map[string][]SelectOptionArgs)
+		var groupOrder []string
 		ungroupedOptions := []SelectOptionArgs{}
 
 		for _, option := range options {
 			if option.Group != "" {
+				if _, exists := groupedOptions[option.Group]; !exists {
+					groupOrder = append(groupOrder, option.Group)
+				}
 				groupedOptions[option.Group] = append(groupedOptions[option.Group], option)
 			} else {
 				ungroupedOptions = append(ungroupedOptions, option)
@@ -149,7 +153,7 @@ templ renderSelectOptions(selectID string, options []SelectOptionArgs) {
 		}
 	}
 	<!-- Render grouped options -->
-	for groupName, groupOptions := range groupedOptions {
+	for _, groupName := range groupOrder {
 		if len(ungroupedOptions) > 0 || groupName != "" {
 			@SelectSeparator(SelectSeparatorArgs{})
 		}
@@ -159,7 +163,7 @@ templ renderSelectOptions(selectID string, options []SelectOptionArgs) {
 					{ groupName }
 				}
 			}
-			for _, option := range groupOptions {
+			for _, option := range groupedOptions[groupName] {
 				@SelectItem(SelectItemArgs{
 					ID:       selectID,
 					Value:    option.Value,

@@ -2,6 +2,8 @@ package utils
 
 import (
   "fmt"
+  "maps"
+  "slices"
   "strings"
 )
 
@@ -31,7 +33,8 @@ func (d *DataClass) Build() string {
   }
 
   var parts []string
-  for className, condition := range d.classes {
+  for _, className := range slices.Sorted(maps.Keys(d.classes)) {
+    condition := d.classes[className]
     parts = append(parts, fmt.Sprintf("'%s': %s", className, condition))
   }
 
