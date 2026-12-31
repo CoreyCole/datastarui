@@ -41,3 +41,27 @@ func TestAssertBindMatchesFailsOnUnknownSignal(t *testing.T) {
 		t.Error("pointer struct should match its json tags")
 	}
 }
+
+func TestAssertBindMatchesNestedDotPaths(t *testing.T) {
+	type stick struct {
+		X float64 `json:"x"`
+		Y float64 `json:"y"`
+	}
+	type meta struct {
+		Page int `json:"page"`
+	}
+	type in struct {
+		Steer stick  `json:"steer"`
+		Ptr   *stick `json:"ptr"`
+		meta
+		Title string `json:"title"`
+	}
+	dstest.AssertBindMatches[in](t, ds.MustPosted("steer"), ds.MustPosted("steer.x"), ds.MustPosted("ptr.y"), ds.MustPosted("page"), ds.MustPosted("title"))
+	for _, sig := range []ds.PostedSignal{"steer.z", "x", "meta.page"} {
+		rec := &recorder{TB: t}
+		dstest.AssertBindMatches[in](rec, sig)
+		if !rec.failed {
+			t.Errorf("signal %q should not match", sig)
+		}
+	}
+}

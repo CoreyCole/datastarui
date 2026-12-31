@@ -1,6 +1,7 @@
 package ds
 
 import (
+	"net/url"
 	"reflect"
 	"testing"
 
@@ -148,4 +149,69 @@ func TestOnColonSyntax(t *testing.T) {
 		t.Fatalf("%v", got)
 	}
 	mustPanic(t, "On(click__debounce)", func() { On("click__debounce", "x") })
+}
+
+func TestSignalRefAndPath(t *testing.T) {
+	if got := MustPosted("form.title").Ref(); got != "$form.title" {
+		t.Errorf("Ref = %q", got)
+	}
+	if got := MustLocal("_open").Path(); got != "_open" {
+		t.Errorf("Path = %q", got)
+	}
+	if got := MustLocal("_open").Ref(); got != "$_open" {
+		t.Errorf("Ref = %q", got)
+	}
+}
+
+func TestClickHelpers(t *testing.T) {
+	post := ClickPost(Rel("todos/1/toggle"))
+	if post["data-on:click"] != "@post('./todos/1/toggle')" {
+		t.Errorf("ClickPost = %v", post)
+	}
+	q := url.Values{"tab": {"week"}, "stat": {"cpu"}}
+	got := ClickPost(Rel("select"), ReplaceQuery(q))
+	if got["data-on:click"] != "@post('./select?stat=cpu&tab=week')" {
+		t.Errorf("ClickPost query = %v", got)
+	}
+	if g := ClickGet(Rel("events")); g["data-on:click"] != "@get('./events')" {
+		t.Errorf("ClickGet = %v", g)
+	}
+}
+
+func TestInitStreamWith(t *testing.T) {
+	params := url.Values{"view": {"overview"}, "boot": {"stale"}}
+	got := InitStreamWith(Rel("events"), "b1", params)
+	if got["data-init"] != "@get('./events?boot=b1&view=overview')" {
+		t.Errorf("InitStreamWith = %v", got)
+	}
+	if params.Get("boot") != "stale" {
+		t.Error("InitStreamWith mutated caller params")
+	}
+	if plain := InitStream(Rel("events"), "b1"); plain["data-init"] != InitStreamWith(Rel("events"), "b1", nil)["data-init"] {
+		t.Errorf("InitStreamWith(nil) differs from InitStream: %v vs %v", plain, got)
+	}
+}
+
+func TestLocalSignalAttributes(t *testing.T) {
+	open := MustLocal("_open")
+	cases := []struct {
+		attrs templ.Attributes
+		key   string
+		want  string
+	}{
+		{Show(open), "data-show", "$_open"},
+		{ShowExpr("$_state === 'play'"), "data-show", "$_state === 'play'"},
+		{Text(MustLocal("_count")), "data-text", "$_count"},
+		{TextExpr("$_n + ' items'"), "data-text", "$_n + ' items'"},
+		{ToggleClick(open), "data-on:click", "$_open = !$_open"},
+		{Indicator(MustLocal("_saving")), "data-indicator:_saving", ""},
+		{AriaInvalid(MustLocal("_invalid")), "data-attr:aria-invalid", "$_invalid ? 'true' : 'false'"},
+		{IgnoreMorph(), "data-ignore-morph", ""},
+		{Href(Rel("about")), "href", "./about"},
+	}
+	for _, c := range cases {
+		if len(c.attrs) != 1 || c.attrs[c.key] != c.want {
+			t.Errorf("got %v, want %s=%q", c.attrs, c.key, c.want)
+		}
+	}
 }
