@@ -1,3 +1,5 @@
+// Package registry lists the DatastarUI source files the copy-in CLI copies
+// into consumer apps, and the dependencies each component needs to compile.
 package registry
 
 import (
@@ -18,37 +20,53 @@ type Registry struct {
 	Components map[string]ComponentManifest
 }
 
+// ThemeFile is copied to <target>/theme.css on every add.
+const ThemeFile = "static/css/theme.css"
+
+// UtilsTwMerge is replaced at copy time by a zero-dependency implementation,
+// because the upstream file imports tailwind-merge-go.
+const UtilsTwMerge = "utils/tailwind_merge.go"
+
 // Default returns the built-in registry used by the copy CLI.
+//
+// Every component whose source imports utils depends on "utils". The utils
+// set leaves out connect_errors.go (ConnectRPC, protobuf, protovalidate) and
+// device.go (Echo), which no copied component uses and which would add module
+// dependencies to consumer apps.
 func Default() Registry {
 	components := map[string]ComponentManifest{
-		"avatar":     component("avatar", []string{"args.go", "avatar.templ"}),
-		"breadcrumb": component("breadcrumb", []string{"args.go", "breadcrumb.templ", "fromitems.templ", "variants.go"}),
-		"button":     component("button", []string{"args.go", "button.templ", "variants.go"}),
-		"card":       component("card", []string{"args.go", "card.templ", "variants.go"}),
-		"checkbox":   component("checkbox", []string{"args.go", "checkbox.templ", "variants.go"}),
-		"dialog":     component("dialog", []string{"args.go", "dialog.templ", "expressions.go", "variants.go"}, "utils"),
-		"dropdown":   component("dropdown", []string{"args.go", "dropdown.templ", "expressions.go", "variants.go"}, "utils"),
-		"form":       component("form", []string{"args.go", "form.templ", "variants.go"}),
-		"infinitescroll": component("infinitescroll", []string{"args.go", "infinitescroll.templ", "variants.go"}),
-		"input":      component("input", []string{"args.go", "input.templ", "variants.go"}),
-		"label":      component("label", []string{"args.go", "label.templ", "variants.go"}),
-		"select":     component("select", []string{"args.go", "expressions.go", "select.templ", "variants.go"}, "utils"),
-		"sheet":      component("sheet", []string{"args.go", "expressions.go", "sheet.templ", "variants.go"}, "utils"),
-		"tabs":       component("tabs", []string{"args.go", "expressions.go", "tabs.templ", "variants.go"}, "utils"),
-		"textarea":   component("textarea", []string{"args.go", "textarea.templ", "variants.go"}),
-		"toast":      component("toast", []string{"args.go", "expressions.go", "toast.templ", "variants.go"}, "utils"),
-		"tooltip":    component("tooltip", []string{"args.go", "expressions.go", "tooltip.templ", "variants.go"}, "utils"),
+		"avatar":         component("avatar", []string{"args.go", "avatar.templ"}, "utils"),
+		"breadcrumb":     component("breadcrumb", []string{"args.go", "breadcrumb.templ", "fromitems.templ", "variants.go"}, "utils"),
+		"button":         component("button", []string{"args.go", "button.templ", "variants.go"}, "utils"),
+		"calendar":       component("calendar", []string{"args.go", "calendar.templ", "expressions.go", "variants.go"}, "utils"),
+		"card":           component("card", []string{"args.go", "card.templ", "variants.go"}, "utils"),
+		"checkbox":       component("checkbox", []string{"args.go", "checkbox.templ", "variants.go"}, "utils"),
+		"dateinput":      component("dateinput", []string{"args.go", "dateinput.templ", "expressions.go"}, "input", "utils"),
+		"datepicker":     component("datepicker", []string{"README.md", "args.go", "datepicker.templ", "expressions.go", "variants.go"}, "calendar", "dateinput", "utils"),
+		"dialog":         component("dialog", []string{"args.go", "dialog.templ", "expressions.go", "variants.go"}, "utils"),
+		"dropdown":       component("dropdown", []string{"args.go", "dropdown.templ", "expressions.go", "variants.go"}, "utils"),
+		"form":           component("form", []string{"args.go", "form.templ", "variants.go"}, "label", "utils"),
+		"infinitescroll": component("infinitescroll", []string{"INTEGRATION.md", "args.go", "infinitescroll.templ", "variants.go"}, "utils"),
+		"input":          component("input", []string{"args.go", "input.templ", "variants.go"}, "utils"),
+		"label":          component("label", []string{"args.go", "label.templ", "variants.go"}, "utils"),
+		"popover":        component("popover", []string{"args.go", "expressions.go", "popover.templ", "variants.go"}, "utils"),
+		"select":         component("select", []string{"args.go", "expressions.go", "select.templ", "variants.go"}, "utils"),
+		"sheet":          component("sheet", []string{"args.go", "expressions.go", "sheet.templ", "variants.go"}, "utils"),
+		"sidebar":        component("sidebar", []string{"args.go", "expressions.go", "hamburger.templ", "sidebar.templ", "variants.go"}, "utils"),
+		"tabs":           component("tabs", []string{"args.go", "expressions.go", "tabs.templ", "variants.go"}, "utils"),
+		"textarea":       component("textarea", []string{"args.go", "textarea.templ", "variants.go"}, "utils"),
+		"themetoggle":    component("themetoggle", []string{"args.go", "themetoggle.templ"}, "utils"),
+		"toast":          component("toast", []string{"INTEGRATION.md", "README.md", "args.go", "expressions.go", "toast.templ", "variants.go"}, "utils"),
+		"tooltip":        component("tooltip", []string{"args.go", "expressions.go", "tooltip.templ", "variants.go"}, "utils"),
 		"utils": {
 			Name: "utils",
 			Files: []string{
 				"utils/anchor.go",
-				"utils/connect_errors.go",
 				"utils/context.go",
 				"utils/data_class.go",
-				"utils/device.go",
 				"utils/expressions.go",
 				"utils/signals.go",
-				"utils/tailwind_merge.go",
+				UtilsTwMerge,
 			},
 		},
 		"tailwind": {
@@ -57,6 +75,17 @@ func Default() Registry {
 		},
 	}
 	return Registry{Components: components}
+}
+
+// Names returns every component name an app can ask for, sorted. The shared
+// "utils" and "tailwind" sets are included because they can be added directly.
+func (r Registry) Names() []string {
+	names := make([]string, 0, len(r.Components))
+	for name := range r.Components {
+		names = append(names, name)
+	}
+	slices.Sort(names)
+	return names
 }
 
 func component(name string, files []string, deps ...string) ComponentManifest {
